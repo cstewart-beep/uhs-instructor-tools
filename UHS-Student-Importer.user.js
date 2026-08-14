@@ -504,7 +504,66 @@
     /************************************************************
      * SAVE ONE STUDENT
      ************************************************************/
+async function getCurrentInstructorId(program) {
 
+    const response =
+        await fetch(
+            '/student/create/' +
+            encodeURIComponent(program) +
+            '?from=course',
+            {
+                method: 'GET',
+                credentials: 'same-origin'
+            }
+        );
+
+
+    if (!response.ok) {
+
+        throw new Error(
+            'Could not determine instructor ID. HTTP ' +
+            response.status
+        );
+    }
+
+
+    const html =
+        await response.text();
+
+
+    const doc =
+        new DOMParser()
+            .parseFromString(
+                html,
+                'text/html'
+            );
+
+
+    const instructorField =
+        doc.querySelector(
+            '[name="instructor"]'
+        );
+
+
+    if (
+        !instructorField ||
+        !instructorField.value
+    ) {
+
+        throw new Error(
+            'The portal did not provide an instructor ID.'
+        );
+    }
+
+
+    console.log(
+        'Current instructor ID:',
+        instructorField.value
+    );
+
+
+    return instructorField.value;
+}
     async function saveStudent(student, program) {
 
         const form = new FormData();
@@ -523,10 +582,15 @@
             'no'
         );
 
-        form.append(
-            'instructor',
-            '90'
-        );
+        const instructorId =
+    await getCurrentInstructorId(
+        program
+    );
+
+form.append(
+    'instructor',
+    instructorId
+);
 
         form.append(
             'flagUpload',
