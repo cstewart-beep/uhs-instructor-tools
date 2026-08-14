@@ -1,10 +1,12 @@
 // ==UserScript==
 // @name         UHS Instructor Portal - CSV Student Importer
 // @namespace    uhs-instructor-portal
-// @version      1.0
+// @version      1.1
 // @description  Import students from a Google Forms/Sheets CSV into a UHS course
 // @match        https://uhsinstructorportal.ca/course/view/*
 // @match        https://www.uhsinstructorportal.ca/course/view/*
+// @updateURL    https://raw.githubusercontent.com/cstewart-beep/uhs-instructor-tools/main/UHS-Student-Importer.user.js
+// @downloadURL  https://raw.githubusercontent.com/cstewart-beep/uhs-instructor-tools/main/UHS-Student-Importer.user.js
 // @grant        none
 // ==/UserScript==
 
